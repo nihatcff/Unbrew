@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Commerce</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link
+      rel="shortcut icon"
+      href="/assets/images/edit-1105049_1280.webp"
+      type="image/x-icon"
+    />
+  </head>
+
+  <body>
+    <header>
+      <div class="header__left">
+        <img src="/assets/images/edit-1105049_1280.webp" alt="logo" />
+      </div>
+
+      <div class="header__middle">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="wishlist.html">Wish List</a></li>
+          <li>
+            <a href="basket.html">Basket <span id="cart-count">0</span> </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="header__right">
+        <div class="find">
+          <input type="text" id="search" placeholder="Search for a product.." />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="products"></div>
+    </main>
+
+    <footer></footer>
+
+    <script src="/assets/script.js"></script>
+  </body>
+</html>

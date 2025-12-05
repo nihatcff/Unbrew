@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wish List</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="header__left">
+    <img src="/assets/images/edit-1105049_1280.webp">
+  </div>
+
+  <div class="header__middle">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="wishlist.html">Wish List</a></li>
+      <li>
+        <a href="basket.html">
+          Basket <span id="cart-count">0</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="header__right">
+    <div class="find">
+      <input type="text" id="search" placeholder="Search for a product..">
+    </div>
+  </div>
+</header>
+
+<h1 style="text-align:center; color:white; margin:30px 0;">My Wish List ❤️</h1>
+
+<div id="wishlist-container"></div>
+
+<script>
+  const container = document.getElementById("wishlist-container");
+  let favourites = JSON.parse(localStorage.getItem("favourites")) || [];
+
+  function loadWishlist() {
+    container.innerHTML = "";
+    favourites.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.innerHTML = `
+        <img src="${item.image}">
+        <div class="text">
+          <h2>${item.title.slice(0,25)}...</h2>
+          <span>${item.description.slice(0,100)}...</span>
+          <p>Price: $${item.price}</p>
+        </div>
+        <div class="card-buttons">
+          <button class="delete-btn">❌ Remove</button>
+        </div>
+      `;
+      card.querySelector(".delete-btn").onclick = () => {
+        favourites.splice(index, 1);
+        localStorage.setItem("favourites", JSON.stringify(favourites));
+        loadWishlist();
+      };
+      container.appendChild(card);
+    });
+  }
+
+  loadWishlist();
+</script>
+
+<script src="/assets/script.js"></script>
+</body>
+</html>

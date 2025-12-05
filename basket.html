@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Basket</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="header__left">
+    <img src="/assets/images/edit-1105049_1280.webp">
+  </div>
+
+  <div class="header__middle">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="wishlist.html">Wish List</a></li>
+      <li>
+        <a href="basket.html">
+          Basket <span id="cart-count">0</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="header__right">
+    <div class="find">
+      <input type="text" id="search" placeholder="Search for a product..">
+    </div>
+  </div>
+</header>
+
+<h1 style="text-align:center; color:white; margin:30px 0;">My Basket 🛒</h1>
+
+<h2 id="total" style="text-align:center; color:yellow; margin-bottom:20px;"></h2>
+
+<div id="basket-container"></div>
+
+<script>
+  const container = document.getElementById("basket-container");
+  const totalEl = document.getElementById("total");
+
+  function updateTotal() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    totalEl.textContent = "Total: $" + total.toFixed(2);
+  }
+
+  function loadBasket() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    container.innerHTML = "";
+    cart.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.innerHTML = `
+        <img src="${item.image}">
+        <div class="text">
+          <h2>${item.title.slice(0,25)}...</h2>
+          <p>Price: $${item.price}</p>
+          <p>Quantity: ${item.quantity}</p>
+        </div>
+        <div class="card-buttons">
+          <button class="delete-btn">❌ Remove</button>
+        </div>
+      `;
+      card.querySelector(".delete-btn").onclick = () => {
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadBasket();
+        updateCartCounter();
+      };
+      container.appendChild(card);
+    });
+    updateTotal();
+  }
+
+  loadBasket();
+</script>
+
+<script src="/assets/script.js"></script>
+</body>
+</html>
